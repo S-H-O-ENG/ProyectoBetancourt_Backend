@@ -29,10 +29,6 @@ public class ClienteService {
         return clientes.findAll();
     }
 
-    /**
-     * Si la cédula ya existe se asocia el vehículo nuevo a ese cliente (sus datos no se tocan);
-     * si no existe se crea el cliente junto con su primer vehículo.
-     */
     @Transactional
     public Cliente crear(ClienteVehiculoRequest req) {
         String placa = normalizarPlaca(req.placa());
@@ -76,24 +72,21 @@ public class ClienteService {
 
     @Transactional
     public void eliminar(Long id) {
-        clientes.delete(buscarCliente(id)); // borra también sus vehículos (cascade)
+        clientes.delete(buscarCliente(id));
     }
 
     @Transactional
     public void eliminarVehiculo(Long vehiculoId) {
         Vehiculo vehiculo = vehiculos.findById(vehiculoId).orElseThrow(() ->
                 new ResponseStatusException(HttpStatus.NOT_FOUND, "Vehículo no encontrado"));
-        vehiculo.getCliente().getVehiculos().remove(vehiculo); // orphanRemoval lo elimina
+        vehiculo.getCliente().getVehiculos().remove(vehiculo);
     }
-
-    // ---------- auxiliares ----------
 
     private Cliente buscarCliente(Long id) {
         return clientes.findById(id).orElseThrow(() ->
                 new ResponseStatusException(HttpStatus.NOT_FOUND, "Cliente no encontrado"));
     }
 
-    /** Con vehiculoId se edita ese vehículo; sin él, solo si el cliente tiene exactamente uno. */
     private Vehiculo elegirVehiculo(Cliente cliente, Long vehiculoId) {
         if (vehiculoId != null) {
             return cliente.getVehiculos().stream()
@@ -123,7 +116,7 @@ public class ClienteService {
         c.setApellido(r.apellido().trim());
         c.setTelefono(r.telefono().trim());
         c.setCorreo(r.correo().trim());
-        c.setEstado(parsearEstado(r.estado()).name());
+        c.setEstado(parsearEstado(r.estado()));
     }
 
     private EstadoCliente parsearEstado(String estado) {

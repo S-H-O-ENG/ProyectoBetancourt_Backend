@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 
 import com.betancourt.backend.dto.ProveedorRequestDTO;
 import com.betancourt.backend.dto.ProveedorResponseDTO;
+import com.betancourt.backend.exception.BusinessRuleException;
 import com.betancourt.backend.model.Proveedor;
 import com.betancourt.backend.repository.ProveedorRepository;
 
@@ -33,8 +34,8 @@ public class ProveedorService {
     }
 
     public ProveedorResponseDTO crear(ProveedorRequestDTO dto) {
-        if (proveedorRepository.existsByNit(dto.nombreEmpresa())) {
-            throw new IllegalArgumentException("Ya existe un proveedor con ese nombre");
+        if (proveedorRepository.existsByNombreIgnoreCase(dto.nombreEmpresa().trim())) {
+            throw new BusinessRuleException("Ya existe un proveedor con ese nombre");
         }
 
         Proveedor proveedor = new Proveedor();
@@ -57,7 +58,7 @@ public class ProveedorService {
     }
 
     private void aplicarDatos(Proveedor proveedor, ProveedorRequestDTO dto) {
-        proveedor.setNombre(dto.nombreEmpresa());
+        proveedor.setNombre(dto.nombreEmpresa().trim());
         proveedor.setTelefono(dto.telefonoContacto());
         proveedor.setCorreo(dto.correoContacto());
     }

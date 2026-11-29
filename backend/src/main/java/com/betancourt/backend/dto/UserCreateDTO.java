@@ -15,6 +15,4 @@ public class UserCreateDTO {
     @NotBlank @Size(min = 12, max = 128) private String password;
     @NotNull private UserRole role;
 
-    @Valid private ClientProfileDTO clientProfile;
-    @Valid private EmployeeProfileDTO employeeProfile;
 }

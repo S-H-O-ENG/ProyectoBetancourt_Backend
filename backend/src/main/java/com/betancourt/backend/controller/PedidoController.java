@@ -28,21 +28,21 @@ public class PedidoController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public Pedido crear(@Valid @RequestBody Pedido datos) {
-        datos.setId(null);
-        datos.setEstado("Pendiente"); // un pedido recién hecho siempre es pendiente
+        datos.setIdpedido(null);
+        datos.setEstado("Pendiente");
         return repositorio.save(datos);
     }
 
     /** PATCH /api/pedidos/{id}/estado  con cuerpo { "estado": "Recibido" | "Cancelado" }. */
     @PatchMapping("/{id}/estado")
-    public Pedido cambiarEstado(@PathVariable Long id, @Valid @RequestBody EstadoPedidoRequest cuerpo) {
+    public Pedido cambiarEstado(@PathVariable Integer id, @Valid @RequestBody EstadoPedidoRequest cuerpo) {
         Pedido pedido = repositorio.findById(id).orElseThrow(() ->
                 new ResponseStatusException(HttpStatus.NOT_FOUND, "Pedido no encontrado"));
 
-        // Igual que en el frontend: solo un pedido pendiente puede pasar a Recibido o Cancelado
-        if (!"Pendiente".equals(pedido.getEstado())) {
+        String estadoActual = pedido.getEstado() == null ? "Pendiente" : pedido.getEstado();
+        if (!"Pendiente".equals(estadoActual)) {
             throw new ResponseStatusException(HttpStatus.CONFLICT,
-                    "El pedido ya está " + pedido.getEstado().toLowerCase() + " y no puede cambiar de estado");
+                    "El pedido ya está " + estadoActual.toLowerCase() + " y no puede cambiar de estado");
         }
         pedido.setEstado(cuerpo.estado());
         return repositorio.save(pedido);

@@ -2,10 +2,11 @@ package com.betancourt.backend.service;
 
 import com.betancourt.backend.domain.enums.UserRole;
 import com.betancourt.backend.dto.UserCreateDTO;
+import com.betancourt.backend.dto.UserResponseDTO;
 import com.betancourt.backend.dto.UserUpdateDTO;
 import com.betancourt.backend.exception.BusinessRuleException;
 import com.betancourt.backend.exception.ResourceNotFoundException;
-import com.betancourt.backend.model.*;
+import com.betancourt.backend.model.Usuario;
 import com.betancourt.backend.repository.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -23,17 +24,8 @@ public class UsuarioService {
 
     @Transactional
     public UserResponseDTO createUser(UserCreateDTO dto) {
-        // Validaciones de perfiles según rol
         if (dto.getRole() == UserRole.SUPER_ADMIN) {
             throw new BusinessRuleException("El SUPER_ADMIN no se puede crear desde este endpoint.");
-        }
-
-        if (dto.getRole() == UserRole.CLIENTE) {
-            if (dto.getClientProfile() == null) throw new BusinessRuleException("El cliente debe tener un perfil de cliente.");
-            if (dto.getEmployeeProfile() != null) throw new BusinessRuleException("Un cliente no puede tener perfil de empleado.");
-        } else if (dto.getRole() == UserRole.ADMIN || dto.getRole() == UserRole.MECANICO) {
-            if (dto.getEmployeeProfile() == null) throw new BusinessRuleException("El empleado debe tener un perfil de empleado.");
-            if (dto.getClientProfile() != null) throw new BusinessRuleException("Un empleado no puede tener perfil de cliente.");
         }
 
         String emailClean = dto.getEmail().trim().toLowerCase();
@@ -47,31 +39,9 @@ public class UsuarioService {
                 .email(emailClean)
                 .phone(dto.getPhone())
                 .passwordHash(passwordEncoder.encode(dto.getPassword()))
-                .role(dto.getRole())
+                .role(dto.getRole() != null ? dto.getRole() : UserRole.CLIENTE)
                 .isActive(true)
                 .build();
-
-        if (dto.getRole() == UserRole.CLIENTE) {
-            ClientProfile cp = ClientProfile.builder()
-                    .user(usuario)
-                    .birthDate(dto.getClientProfile().getBirthDate())
-                    .address(dto.getClientProfile().getAddress())
-                    .emergencyContactName(dto.getClientProfile().getEmergencyContactName())
-                    .emergencyContactPhone(dto.getClientProfile().getEmergencyContactPhone())
-                    .notes(dto.getClientProfile().getNotes())
-                    .build();
-            usuario.setClientProfile(cp);
-        } else {
-            EmployeeProfile ep = EmployeeProfile.builder()
-                    .user(usuario)
-                    .jobTitle(dto.getEmployeeProfile().getJobTitle())
-                    .specialty(dto.getEmployeeProfile().getSpecialty())
-                    .hireDate(dto.getEmployeeProfile().getHireDate())
-                    .isAvailable(dto.getEmployeeProfile().getIsAvailable())
-                    .notes(dto.getEmployeeProfile().getNotes())
-                    .build();
-            usuario.setEmployeeProfile(ep);
-        }
 
         Usuario saved = usuarioRepository.save(usuario);
         return mapToResponse(saved);

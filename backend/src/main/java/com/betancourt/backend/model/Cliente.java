@@ -2,6 +2,7 @@ package com.betancourt.backend.model;
 
 import com.betancourt.backend.domain.enums.EstadoCliente;
 import jakarta.persistence.*;
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -29,7 +30,7 @@ public class Cliente {
     private EstadoCliente estado = EstadoCliente.ACTIVO;
 
     @OneToMany(mappedBy = "cliente", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Vehiculo> vehiculos;
+    private List<Vehiculo> vehiculos = new ArrayList<>();
 
     public Cliente() {}
 

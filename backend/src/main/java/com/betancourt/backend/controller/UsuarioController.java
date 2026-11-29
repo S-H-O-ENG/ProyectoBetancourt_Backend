@@ -5,7 +5,6 @@ import com.betancourt.backend.dto.UserCreateDTO;
 import com.betancourt.backend.dto.UserResponseDTO;
 import com.betancourt.backend.dto.UserStatusUpdateDTO;
 import com.betancourt.backend.dto.UserUpdateDTO;
-import com.betancourt.backend.dto.user.*;
 import com.betancourt.backend.service.UsuarioService;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
