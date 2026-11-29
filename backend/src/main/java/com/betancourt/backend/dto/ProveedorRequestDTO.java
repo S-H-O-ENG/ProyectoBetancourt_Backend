@@ -5,5 +5,6 @@ public record ProveedorRequestDTO(
     String nombreEmpresa,
     String telefonoContacto,
     String correoContacto,
-    String direccion
+    String direccion,
+    Boolean estado
 ) {}

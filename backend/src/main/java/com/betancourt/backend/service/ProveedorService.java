@@ -56,11 +56,14 @@ public class ProveedorService {
         }
         proveedorRepository.deleteById(id);
     }
-
-    private void aplicarDatos(Proveedor proveedor, ProveedorRequestDTO dto) {
+private void aplicarDatos(Proveedor proveedor, ProveedorRequestDTO dto) {
         proveedor.setNombre(dto.nombreEmpresa().trim());
         proveedor.setTelefono(dto.telefonoContacto());
         proveedor.setCorreo(dto.correoContacto());
+        proveedor.setDireccion(dto.direccion());
+        if (dto.estado() != null) {
+            proveedor.setEstado(dto.estado());
+        }
     }
 
     private ProveedorResponseDTO toResponse(Proveedor proveedor) {
@@ -70,7 +73,9 @@ public class ProveedorService {
                 proveedor.getNombre(),
                 proveedor.getTelefono(),
                 proveedor.getCorreo(),
-                null
+                null,
+                proveedor.getDireccion(),
+                proveedor.getEstado()
         );
     }
 }
