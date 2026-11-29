@@ -8,6 +8,7 @@ import jakarta.persistence.*;
 public class Trabajador {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idTrabajador;
 
     @Column(length = 45)

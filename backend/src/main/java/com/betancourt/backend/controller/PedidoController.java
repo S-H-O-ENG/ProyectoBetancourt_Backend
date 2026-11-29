@@ -1,7 +1,7 @@
 package com.betancourt.backend.controller;
 
 import com.betancourt.backend.dto.EstadoPedidoRequest;
-import com.betancourt.backend.model.Pedidos;
+import com.betancourt.backend.model.Pedido;
 import com.betancourt.backend.repository.PedidoRepository;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -21,13 +21,13 @@ public class PedidoController {
     }
 
     @GetMapping
-    public List<Pedidos> listar() {
+    public List<Pedido> listar() {
         return repositorio.findAll();
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Pedidos crear(@Valid @RequestBody Pedidos datos) {
+    public Pedido crear(@Valid @RequestBody Pedido datos) {
         datos.setId(null);
         datos.setEstado("Pendiente"); // un pedido recién hecho siempre es pendiente
         return repositorio.save(datos);
@@ -35,8 +35,8 @@ public class PedidoController {
 
     /** PATCH /api/pedidos/{id}/estado  con cuerpo { "estado": "Recibido" | "Cancelado" }. */
     @PatchMapping("/{id}/estado")
-    public Pedidos cambiarEstado(@PathVariable Long id, @Valid @RequestBody EstadoPedidoRequest cuerpo) {
-        Pedidos pedido = repositorio.findById(id).orElseThrow(() ->
+    public Pedido cambiarEstado(@PathVariable Long id, @Valid @RequestBody EstadoPedidoRequest cuerpo) {
+        Pedido pedido = repositorio.findById(id).orElseThrow(() ->
                 new ResponseStatusException(HttpStatus.NOT_FOUND, "Pedido no encontrado"));
 
         // Igual que en el frontend: solo un pedido pendiente puede pasar a Recibido o Cancelado

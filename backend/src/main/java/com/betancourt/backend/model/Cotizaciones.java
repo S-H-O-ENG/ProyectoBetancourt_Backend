@@ -10,6 +10,7 @@ import java.time.LocalDate;
 public class Cotizaciones {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer idCotizacion;
 
     private String estado;

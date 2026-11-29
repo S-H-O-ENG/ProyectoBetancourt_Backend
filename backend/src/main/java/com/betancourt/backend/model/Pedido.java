@@ -1,74 +1,79 @@
 package com.betancourt.backend.model;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.*;
+import java.util.List;
 
 @Entity
 @Table(name = "pedidos")
-public class Pedidos {
-
+public class Pedido {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Integer idpedido;
 
-    @NotBlank(message = "El nombre es obligatorio")
-    @Column(nullable = false)
     private String nombre;
-
-    @NotBlank(message = "El apellido es obligatorio")
-    @Column(nullable = false)
     private String apellido;
-
-    @NotBlank(message = "El rol es obligatorio")
-    @Column(nullable = false)
     private String rol;
-
-    @NotBlank(message = "El proveedor es obligatorio")
-    @Column(nullable = false)
     private String proveedor;
-
-    @NotBlank(message = "El repuesto es obligatorio")
-    @Column(nullable = false)
     private String repuesto;
-
-    @NotNull(message = "La cantidad es obligatoria")
-    @Min(value = 1, message = "La cantidad mínima es 1")
-    @Max(value = 100, message = "La cantidad máxima es 100")
-    @Column(nullable = false)
-    private Integer cantidad = 1;
-
-    @NotBlank(message = "La importancia es obligatoria")
-    @Pattern(regexp = "alta|media|baja", message = "Importancia no válida")
-    @Column(nullable = false, length = 10)
+    private Integer cantidad;
     private String importancia;
-
-    @NotBlank(message = "El método de pago es obligatorio")
-    @Pattern(regexp = "transferencia|efectivo", message = "Método de pago no válido")
-    @Column(nullable = false, length = 20)
     private String metodopago;
+    private String estado;
 
-    // Valores: Pendiente, Recibido, Cancelado
-    @Column(nullable = false, length = 20)
-    private String estado = "Pendiente";
+    @ManyToMany
+    @JoinTable(
+        name = "pedidos_has_productos",
+        joinColumns = @JoinColumn(name = "idpedido"),
+        inverseJoinColumns = @JoinColumn(name = "idproducto")
+    )
+    private List<Producto> productos;
 
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
+    public Pedido() {}
+
+    public Pedido(Integer idpedido, String nombre, String apellido, String rol, String proveedor, String repuesto,
+                  Integer cantidad, String importancia, String metodopago, List<Producto> productos) {
+        this.idpedido = idpedido;
+        this.nombre = nombre;
+        this.apellido = apellido;
+        this.rol = rol;
+        this.proveedor = proveedor;
+        this.repuesto = repuesto;
+        this.cantidad = cantidad;
+        this.importancia = importancia;
+        this.metodopago = metodopago;
+        this.productos = productos;
+    }
+
+    public Integer getIdpedido() { return idpedido; }
+    public void setIdpedido(Integer idpedido) { this.idpedido = idpedido; }
+
     public String getNombre() { return nombre; }
     public void setNombre(String nombre) { this.nombre = nombre; }
+
     public String getApellido() { return apellido; }
     public void setApellido(String apellido) { this.apellido = apellido; }
+
     public String getRol() { return rol; }
     public void setRol(String rol) { this.rol = rol; }
+
     public String getProveedor() { return proveedor; }
     public void setProveedor(String proveedor) { this.proveedor = proveedor; }
+
     public String getRepuesto() { return repuesto; }
     public void setRepuesto(String repuesto) { this.repuesto = repuesto; }
+
     public Integer getCantidad() { return cantidad; }
     public void setCantidad(Integer cantidad) { this.cantidad = cantidad; }
+
     public String getImportancia() { return importancia; }
     public void setImportancia(String importancia) { this.importancia = importancia; }
+
     public String getMetodopago() { return metodopago; }
     public void setMetodopago(String metodopago) { this.metodopago = metodopago; }
+
+    public List<Producto> getProductos() { return productos; }
+    public void setProductos(List<Producto> productos) { this.productos = productos; }
+
     public String getEstado() { return estado; }
     public void setEstado(String estado) { this.estado = estado; }
 }

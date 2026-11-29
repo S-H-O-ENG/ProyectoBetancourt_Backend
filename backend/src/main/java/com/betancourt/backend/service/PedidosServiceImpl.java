@@ -3,7 +3,7 @@ package com.betancourt.backend.service;
 import com.betancourt.backend.dto.PedidosRequestDTO;
 import com.betancourt.backend.dto.PedidosResponseDTO;
 import com.betancourt.backend.exception.ResourceNotFoundException;
-import com.betancourt.backend.model.Pedidos;
+import com.betancourt.backend.model.Pedido;
 import com.betancourt.backend.repository.PedidoRepository;
 
 import java.util.List;
@@ -20,7 +20,7 @@ public class PedidosServiceImpl implements PedidosService {
 
     @Override
     public PedidosResponseDTO crearPedido(PedidosRequestDTO request) {
-        Pedidos pedido = new Pedidos();
+        Pedido pedido = new Pedido();
         pedido.setNombre(request.nombre());
         pedido.setApellido(request.apellido());
         pedido.setRol(request.rol());
@@ -31,7 +31,7 @@ public class PedidosServiceImpl implements PedidosService {
         pedido.setMetodopago(request.metodopago());
         pedido.setEstado("Pendiente");
 
-        Pedidos guardado = pedidosRepository.save(pedido);
+        Pedido guardado = pedidosRepository.save(pedido);
         return mapToResponse(guardado);
     }
 
@@ -45,16 +45,16 @@ public class PedidosServiceImpl implements PedidosService {
 
     @Override
     public PedidosResponseDTO actualizarEstado(Integer id, String nuevoEstado) {
-        Pedidos pedido = pedidosRepository.findById(id)
+        Pedido pedido = pedidosRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Pedido no encontrado con id: " + id));
 
         pedido.setEstado(nuevoEstado);
-        Pedidos actualizado = pedidosRepository.save(pedido);
+        Pedido actualizado = pedidosRepository.save(pedido);
 
         return mapToResponse(actualizado);
     }
 
-    private PedidosResponseDTO mapToResponse(Pedidos pedido) {
+    private PedidosResponseDTO mapToResponse(Pedido pedido) {
         return new PedidosResponseDTO(
                 pedido.getIdpedido(),
                 pedido.getNombre(),

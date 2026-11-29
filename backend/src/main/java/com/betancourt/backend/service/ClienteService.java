@@ -1,5 +1,6 @@
 package com.betancourt.backend.service;
 
+import com.betancourt.backend.domain.enums.EstadoCliente;
 import com.betancourt.backend.dto.ClienteVehiculoRequest;
 import com.betancourt.backend.model.Cliente;
 import com.betancourt.backend.model.Vehiculo;
@@ -122,7 +123,18 @@ public class ClienteService {
         c.setApellido(r.apellido().trim());
         c.setTelefono(r.telefono().trim());
         c.setCorreo(r.correo().trim());
-        c.setEstado(r.estado() == null || r.estado().isBlank() ? "ACTIVO" : r.estado());
+        c.setEstado(parsearEstado(r.estado()).name());
+    }
+
+    private EstadoCliente parsearEstado(String estado) {
+        if (estado == null || estado.isBlank()) {
+            return EstadoCliente.ACTIVO;
+        }
+        try {
+            return EstadoCliente.valueOf(estado.trim().toUpperCase());
+        } catch (IllegalArgumentException ex) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Estado de cliente inválido: " + estado);
+        }
     }
 
     private void copiarDatosVehiculo(Vehiculo v, ClienteVehiculoRequest r, String placa) {
