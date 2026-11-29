@@ -1,6 +1,5 @@
 package com.betancourt.backend.repository;
 
-import com.betancourt.backend.model.EstadoCliente;
 import com.betancourt.backend.model.Clientes;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
@@ -15,5 +14,5 @@ public interface ClientesRepository extends JpaRepository<Clientes, Long> {
 
     boolean existsByCedula(String cedula);
 
-    List<Clientes> findByEstado(EstadoCliente estado);
+    List<Clientes> findByEstado(String estado);
 }
