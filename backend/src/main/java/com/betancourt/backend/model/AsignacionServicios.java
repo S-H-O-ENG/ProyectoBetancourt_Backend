@@ -7,7 +7,7 @@ import java.time.LocalTime;
 
 @Entity
 @Table(name = "asignacionservicios")
-public class AsignacionServicios {
+public class Asignacionservicios {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -26,7 +26,7 @@ public class AsignacionServicios {
     @JoinColumn(name = "idservicio")
     private Servicio servicio;
 
-    public AsignacionServicios() {}
+    public Asignacionservicios() {}
 
     public Long getIdAsignacion() { return idAsignacion; }
     public void setIdAsignacion(Long idAsignacion) { this.idAsignacion = idAsignacion; }
