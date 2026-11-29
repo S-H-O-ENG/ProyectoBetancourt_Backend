@@ -5,7 +5,7 @@ import jakarta.persistence.*;
 @Entity
 @Table(name = "Productos")
 
-public class Productos {
+public class Producto {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id_Producto;
@@ -18,10 +18,10 @@ public class Productos {
    // @OneToMany(mappedBy = "Productos")
    // private List<Movimientos> Movimientos_Inventario = new ArrayList<>();
 
-    public Productos() {
+    public Producto() {
     }
 
-    public Productos(Integer id_Producto, String nombre, Integer cantidad, Double precio, String estado) {
+    public Producto(Integer id_Producto, String nombre, Integer cantidad, Double precio, String estado) {
         this.id_Producto = id_Producto;
         this.nombre = nombre;
         this.cantidad = cantidad;

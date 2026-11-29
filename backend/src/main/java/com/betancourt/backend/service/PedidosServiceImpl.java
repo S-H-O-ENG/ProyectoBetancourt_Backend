@@ -1,20 +1,20 @@
-package com.betancourt.backend.service.impl;
+package com.betancourt.backend.service;
 
-import com.betancourt.backend.dto.pedidos.PedidosRequestDTO;
-import com.betancourt.backend.dto.pedidos.PedidosResponseDTO;
+import com.betancourt.backend.dto.PedidosRequestDTO;
+import com.betancourt.backend.dto.PedidosResponseDTO;
 import com.betancourt.backend.exception.ResourceNotFoundException;
 import com.betancourt.backend.model.Pedidos;
-import com.betancourt.backend.repository.PedidosRepository;
-import com.betancourt.backend.service.PedidosService;
+import com.betancourt.backend.repository.PedidoRepository;
+
 import java.util.List;
 import org.springframework.stereotype.Service;
 
 @Service
 public class PedidosServiceImpl implements PedidosService {
 
-    private final PedidosRepository pedidosRepository;
+    private final PedidoRepository pedidosRepository;
 
-    public PedidosServiceImpl(PedidosRepository pedidosRepository) {
+    public PedidosServiceImpl(PedidoRepository pedidosRepository) {
         this.pedidosRepository = pedidosRepository;
     }
 

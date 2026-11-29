@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.betancourt.backend.dto.proveedor.ProveedorRequestDTO;
+import com.betancourt.backend.dto.ProveedorRequestDTO;
 import com.betancourt.backend.service.ProveedorService;
 
 import jakarta.validation.Valid;

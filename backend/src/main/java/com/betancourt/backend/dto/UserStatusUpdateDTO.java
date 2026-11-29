@@ -1,4 +1,4 @@
-package com.betancourt.backend.dto.user;
+package com.betancourt.backend.dto;
 
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;

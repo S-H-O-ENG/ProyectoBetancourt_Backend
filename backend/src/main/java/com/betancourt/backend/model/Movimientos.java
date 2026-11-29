@@ -26,7 +26,7 @@ public class Movimientos{
     }
 
     public Movimientos(Integer id_movimiento, LocalDateTime fechahora, Integer cantidad, String observacion,
-            Productos productos) {
+            Producto productos) {
         this.id_movimiento = id_movimiento;
         this.fechahora = fechahora;
         this.cantidad = cantidad;

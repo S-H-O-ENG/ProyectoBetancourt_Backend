@@ -7,7 +7,7 @@ import java.time.LocalTime;
 
 @Entity
 @Table(name = "asignacionservicios")
-public class AsignacionServicios {
+public class Asignacionservicios {
 
     @Id
     private Long idAsignacion;
@@ -23,17 +23,16 @@ public class AsignacionServicios {
     
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "idtrabajador")
-    private Trabajadores trabajador;
+    private Trabajador trabajador;
 
     
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "idservicio")
     private Servicios servicio;
 
-    public AsignacionServicios() {}
+    public Asignacionservicios() {}
 
     
-
     public Long getIdAsignacion() {
         return idAsignacion;
     }
@@ -74,11 +73,11 @@ public class AsignacionServicios {
         this.observaciones = observaciones;
     }
 
-    public Trabajadores getTrabajador() {
+    public Trabajador getTrabajador() {
         return trabajador;
     }
 
-    public void setTrabajador(Trabajadores trabajador) {
+    public void setTrabajador(Trabajador trabajador) {
         this.trabajador = trabajador;
     }
 

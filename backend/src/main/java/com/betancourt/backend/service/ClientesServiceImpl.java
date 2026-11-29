@@ -1,15 +1,15 @@
-package com.betancourt.backend.service.impl;
+package com.betancourt.backend.service;
 
 import com.betancourt.backend.domain.enums.EstadoCliente;
-import com.betancourt.backend.dto.Clientes.ClienteRequestDTO;
-import com.betancourt.backend.dto.Clientes.ClienteResponseDTO;
-import com.betancourt.backend.dto.Clientes.VehiculoDTO;
+import com.betancourt.backend.dto.ClienteRequestDTO;
+import com.betancourt.backend.dto.ClienteResponseDTO;
+import com.betancourt.backend.dto.VehiculoDTO;
 import com.betancourt.backend.exception.ResourceNotFoundException;
-import com.betancourt.backend.model.Clientes;
-import com.betancourt.backend.model.Vehiculos;
-import com.betancourt.backend.repository.ClientesRepository;
-import com.betancourt.backend.repository.VehiculosRepository;
-import com.betancourt.backend.service.ClientesService;
+import com.betancourt.backend.model.Cliente;
+import com.betancourt.backend.model.Vehiculo;
+import com.betancourt.backend.repository.ClienteRepository;
+import com.betancourt.backend.repository.VehiculoRepository;
+import com.betancourt.backend.service.ClienteService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -17,13 +17,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Service
-public class ClientesServiceImpl implements ClientesService {
+public class ClientesServiceImpl implements ClienteService {
 
-    private final ClientesRepository clientesRepository;
-    private final VehiculosRepository vehiculosRepository;
+    private final ClienteRepository clientesRepository;
+    private final VehiculoRepository vehiculosRepository;
 
-    public ClientesServiceImpl(ClientesRepository clientesRepository,
-                               VehiculosRepository vehiculosRepository) {
+    public ClientesServiceImpl(ClienteRepository clientesRepository,
+                               VehiculoRepository vehiculosRepository) {
         this.clientesRepository = clientesRepository;
         this.vehiculosRepository = vehiculosRepository;
     }
@@ -40,7 +40,7 @@ public class ClientesServiceImpl implements ClientesService {
     @Override
     @Transactional(readOnly = true)
     public ClienteResponseDTO obtenerPorId(Long id) {
-        Clientes cliente = clientesRepository.findById(id)
+        Cliente cliente = clientesRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Cliente no encontrado con id: " + id));
         return mapearAResponseDTO(cliente);
     }
@@ -48,9 +48,9 @@ public class ClientesServiceImpl implements ClientesService {
     @Override
 @Transactional
 public ClienteResponseDTO guardarCliente(ClienteRequestDTO dto) {
-    Clientes cliente = clientesRepository.findByCedula(dto.getCedula())
+    Cliente cliente = clientesRepository.findByCedula(dto.getCedula())
             .orElseGet(() -> {
-                Clientes nuevo = new Clientes();
+                Cliente nuevo = new Cliente();
                 nuevo.setCedula(dto.getCedula());
                 nuevo.setNombre(dto.getNombre());
                 nuevo.setApellido(dto.getApellido());
@@ -61,7 +61,7 @@ public ClienteResponseDTO guardarCliente(ClienteRequestDTO dto) {
             });
 
     if (dto.getPlaca() != null && !dto.getPlaca().isBlank()) {
-        Vehiculos vehiculo = new Vehiculos();
+        Vehiculo vehiculo = new Vehiculo();
         vehiculo.setTipoVehiculo(dto.getTipoVehiculo());
         vehiculo.setPlaca(dto.getPlaca().trim().toUpperCase());
         vehiculo.setMarca(dto.getMarca());
@@ -77,7 +77,7 @@ public ClienteResponseDTO guardarCliente(ClienteRequestDTO dto) {
     @Override
     @Transactional
     public ClienteResponseDTO actualizarCliente(Long id, ClienteRequestDTO dto) {
-        Clientes cliente = clientesRepository.findById(id)
+        Cliente cliente = clientesRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Cliente no encontrado con id: " + id));
 
         cliente.setCedula(dto.getCedula());
@@ -89,14 +89,14 @@ public ClienteResponseDTO guardarCliente(ClienteRequestDTO dto) {
             cliente.setEstado(dto.getEstado());
         }
 
-        Clientes actualizado = clientesRepository.save(cliente);
+        Cliente actualizado = clientesRepository.save(cliente);
         return mapearAResponseDTO(actualizado);
     }
 
     @Override
     @Transactional
     public ClienteResponseDTO cambiarEstado(Long id, EstadoCliente estado) {
-        Clientes cliente = clientesRepository.findById(id)
+        Cliente cliente = clientesRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Cliente no encontrado con id: " + id));
         cliente.setEstado(estado);
         return mapearAResponseDTO(clientesRepository.save(cliente));
@@ -123,7 +123,7 @@ public ClienteResponseDTO guardarCliente(ClienteRequestDTO dto) {
 
         List<VehiculoDTO> vehiculosDTO = new ArrayList<>();
         if (cliente.getVehiculos() != null) {
-            for (Vehiculos v : cliente.getVehiculos()) {
+            for (Vehiculo v : cliente.getVehiculos()) {
                 VehiculoDTO vDto = new VehiculoDTO();
                 vDto.setId(v.getId());
                 vDto.setTipoVehiculo(v.getTipoVehiculo());

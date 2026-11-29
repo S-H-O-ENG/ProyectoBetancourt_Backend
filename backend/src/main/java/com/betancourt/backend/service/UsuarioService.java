@@ -1,6 +1,9 @@
 package com.betancourt.backend.service;
 
 import com.betancourt.backend.domain.enums.UserRole;
+import com.betancourt.backend.dto.UserCreateDTO;
+import com.betancourt.backend.dto.UserResponseDTO;
+import com.betancourt.backend.dto.UserUpdateDTO;
 import com.betancourt.backend.dto.user.*;
 import com.betancourt.backend.exception.BusinessRuleException;
 import com.betancourt.backend.exception.ResourceNotFoundException;

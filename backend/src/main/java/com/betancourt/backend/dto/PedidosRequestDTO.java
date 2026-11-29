@@ -1,4 +1,4 @@
-package com.betancourt.backend.dto.pedidos;
+package com.betancourt.backend.dto;
 
 public record PedidosRequestDTO(
         String nombre,

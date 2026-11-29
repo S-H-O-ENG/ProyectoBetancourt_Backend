@@ -1,4 +1,4 @@
-package com.betancourt.backend.dto.Clientes;
+package com.betancourt.backend.dto;
 
 import com.betancourt.backend.domain.enums.EstadoCliente;
 import java.util.List;

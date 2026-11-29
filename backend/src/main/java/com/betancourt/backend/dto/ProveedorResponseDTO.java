@@ -1,4 +1,4 @@
-package com.betancourt.backend.dto.proveedor;
+package com.betancourt.backend.dto;
 
 public record ProveedorResponseDTO(
      Integer idProveedor,

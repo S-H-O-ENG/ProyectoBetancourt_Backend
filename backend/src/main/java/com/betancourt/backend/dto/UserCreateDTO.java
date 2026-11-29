@@ -1,6 +1,7 @@
-package com.betancourt.backend.dto.user;
+package com.betancourt.backend.dto;
 
 import com.betancourt.backend.domain.enums.UserRole;
+
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
 import lombok.Data;

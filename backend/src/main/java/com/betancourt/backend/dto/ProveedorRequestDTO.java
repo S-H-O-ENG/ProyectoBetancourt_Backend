@@ -1,4 +1,4 @@
-package com.betancourt.backend.dto.proveedor;
+package com.betancourt.backend.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Max;

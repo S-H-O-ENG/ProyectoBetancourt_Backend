@@ -1,7 +1,8 @@
 package com.betancourt.backend.service;
 
-import com.betancourt.backend.dto.pedidos.PedidosRequestDTO;
-import com.betancourt.backend.dto.pedidos.PedidosResponseDTO;
+import com.betancourt.backend.dto.PedidosRequestDTO;
+import com.betancourt.backend.dto.PedidosResponseDTO;
+
 import java.util.List;
 
 public interface PedidosService {

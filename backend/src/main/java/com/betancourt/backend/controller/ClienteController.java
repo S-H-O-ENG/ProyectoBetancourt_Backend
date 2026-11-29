@@ -1,57 +1,43 @@
 package com.betancourt.backend.controller;
 
-import com.betancourt.backend.domain.enums.EstadoCliente;
-import com.betancourt.backend.dto.Clientes.ClienteRequestDTO;
-import com.betancourt.backend.dto.Clientes.ClienteResponseDTO;
-import com.betancourt.backend.service.ClientesService;
+import com.betancourt.backend.dto.ClienteVehiculoRequest;
+import com.betancourt.backend.model.Cliente;
+import com.betancourt.backend.service.ClienteService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
 @RequestMapping("/api/clientes")
-@CrossOrigin(origins = "*")
-public class ClientesController {
+public class ClienteController {
 
-    private final ClientesService clientesService;
+    private final ClienteService servicio;
 
-    public ClientesController(ClientesService clientesService) {
-        this.clientesService = clientesService;
+    public ClienteController(ClienteService servicio) {
+        this.servicio = servicio;
     }
 
     @GetMapping
-    public ResponseEntity<List<ClienteResponseDTO>> listarClientes() {
-        return ResponseEntity.ok(clientesService.listarClientes());
-    }
-
-    @GetMapping("/{id}")
-    public ResponseEntity<ClienteResponseDTO> obtenerPorId(@PathVariable Long id) {
-        return ResponseEntity.ok(clientesService.obtenerPorId(id));
+    public List<Cliente> listar() {
+        return servicio.listar();
     }
 
     @PostMapping
-    public ResponseEntity<ClienteResponseDTO> crearCliente(@RequestBody ClienteRequestDTO requestDTO) {
-        ClienteResponseDTO creado = clientesService.guardarCliente(requestDTO);
-        return ResponseEntity.status(HttpStatus.CREATED).body(creado);
+    @ResponseStatus(HttpStatus.CREATED)
+    public Cliente crear(@Valid @RequestBody ClienteVehiculoRequest cuerpo) {
+        return servicio.crear(cuerpo);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<ClienteResponseDTO> actualizarCliente(@PathVariable Long id,
-                                                              @RequestBody ClienteRequestDTO requestDTO) {
-        return ResponseEntity.ok(clientesService.actualizarCliente(id, requestDTO));
-    }
-
-    @PatchMapping("/{id}/estado")
-    public ResponseEntity<ClienteResponseDTO> cambiarEstado(@PathVariable Long id,
-                                                            @RequestParam EstadoCliente estado) {
-        return ResponseEntity.ok(clientesService.cambiarEstado(id, estado));
+    public Cliente actualizar(@PathVariable Long id, @Valid @RequestBody ClienteVehiculoRequest cuerpo) {
+        return servicio.actualizar(id, cuerpo);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> eliminarCliente(@PathVariable Long id) {
-        clientesService.eliminarCliente(id);
-        return ResponseEntity.noContent().build();
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void eliminar(@PathVariable Long id) {
+        servicio.eliminar(id);
     }
 }

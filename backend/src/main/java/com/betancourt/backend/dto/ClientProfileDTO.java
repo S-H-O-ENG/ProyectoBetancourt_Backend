@@ -1,4 +1,4 @@
-package com.betancourt.backend.dto.user;
+package com.betancourt.backend.dto;
 
 import jakarta.validation.constraints.Size;
 import java.time.LocalDate;

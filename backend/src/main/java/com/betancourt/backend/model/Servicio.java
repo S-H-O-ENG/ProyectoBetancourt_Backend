@@ -1,79 +1,49 @@
 package com.betancourt.backend.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+
+import java.time.LocalDate;
 
 @Entity
 @Table(name = "servicios")
 public class Servicios {
 
     @Id
-    private Long idServicio;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-    private String nombre;
+    @NotBlank(message = "El nombre del servicio es obligatorio")
+    @Column(nullable = false)
+    private String servicio;
 
+    @NotBlank(message = "La descripción es obligatoria")
+    @Column(nullable = false, length = 500)
     private String descripcion;
 
-    private String duracion;
+    @NotBlank(message = "El trabajador es obligatorio")
+    @Column(nullable = false)
+    private String trabajador;
 
-   
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idcliente")
-    private Clientes cliente;
+    @NotNull(message = "La fecha es obligatoria")
+    @Column(nullable = false)
+    private LocalDate fecha;
 
-    // Relación con Cotizaciones
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idcotizacion")
-    private Cotizaciones cotizacion;
+    // Valores: Pendiente, Asignado, Finalizado
+    @Column(nullable = false, length = 20)
+    private String estado = "Pendiente";
 
-    public Servicios() {}
-
-    
-
-    public Long getIdServicio() {
-        return idServicio;
-    }
-
-    public void setIdServicio(Long idServicio) {
-        this.idServicio = idServicio;
-    }
-
-    public String getNombre() {
-        return nombre;
-    }
-
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
-    }
-
-    public String getDescripcion() {
-        return descripcion;
-    }
-
-    public void setDescripcion(String descripcion) {
-        this.descripcion = descripcion;
-    }
-
-    public String getDuracion() {
-        return duracion;
-    }
-
-    public void setDuracion(String duracion) {
-        this.duracion = duracion;
-    }
-
-    public Clientes getCliente() {
-        return cliente;
-    }
-
-    public void setCliente(Clientes cliente) {
-        this.cliente = cliente;
-    }
-
-    public Cotizaciones getCotizacion() {
-        return cotizacion;
-    }
-
-    public void setCotizacion(Cotizaciones cotizacion) {
-        this.cotizacion = cotizacion;
-    }
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+    public String getServicio() { return servicio; }
+    public void setServicio(String servicio) { this.servicio = servicio; }
+    public String getDescripcion() { return descripcion; }
+    public void setDescripcion(String descripcion) { this.descripcion = descripcion; }
+    public String getTrabajador() { return trabajador; }
+    public void setTrabajador(String trabajador) { this.trabajador = trabajador; }
+    public LocalDate getFecha() { return fecha; }
+    public void setFecha(LocalDate fecha) { this.fecha = fecha; }
+    public String getEstado() { return estado; }
+    public void setEstado(String estado) { this.estado = estado; }
 }

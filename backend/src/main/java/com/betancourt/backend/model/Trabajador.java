@@ -5,7 +5,7 @@ import jakarta.persistence.*;
 
 @Entity
 @Table(name = "trabajador")
-public class Trabajadores {
+public class Trabajador {
 
     @Id
     private Long idTrabajador;
@@ -15,7 +15,7 @@ public class Trabajadores {
 
     private Double salario;
 
-    public Trabajadores() {}
+    public Trabajador() {}
 
     
 

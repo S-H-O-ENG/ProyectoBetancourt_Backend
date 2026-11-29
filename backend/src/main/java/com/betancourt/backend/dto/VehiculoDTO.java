@@ -1,4 +1,4 @@
-package com.betancourt.backend.dto.Clientes;
+package com.betancourt.backend.dto;
 
 public class VehiculoDTO {
 
