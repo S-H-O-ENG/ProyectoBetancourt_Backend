@@ -12,9 +12,14 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.betancourt.backend.dto.proveedor.ProveedorRequestDTO;
+import com.betancourt.backend.dto.proveedor.ProveedorResponseDTO;
 import com.betancourt.backend.service.ProveedorService;
-
 import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/v1/proveedores")
@@ -27,22 +32,22 @@ public class ProveedorController {
     }
 
     @GetMapping
-    public ResponseEntity<?> listar() {
+    public ResponseEntity<List<ProveedorResponseDTO>> listar() {
         return ResponseEntity.ok(proveedorService.listarTodos());
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<?> obtenerPorId(@PathVariable Long id) {
+    public ResponseEntity<ProveedorResponseDTO> obtenerPorId(@PathVariable Long id) {
         return ResponseEntity.ok(proveedorService.obtenerPorId(id));
     }
 
     @PostMapping
-    public ResponseEntity<?> crear(@Valid @RequestBody ProveedorRequestDTO dto) {
+    public ResponseEntity<ProveedorResponseDTO> crear(@Valid @RequestBody ProveedorRequestDTO dto) {
         return ResponseEntity.status(HttpStatus.CREATED).body(proveedorService.crear(dto));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<?> actualizar(@PathVariable Long id, @Valid @RequestBody ProveedorRequestDTO dto) {
+    public ResponseEntity<ProveedorResponseDTO> actualizar(@PathVariable Long id, @Valid @RequestBody ProveedorRequestDTO dto) {
         return ResponseEntity.ok(proveedorService.actualizar(id, dto));
     }
 

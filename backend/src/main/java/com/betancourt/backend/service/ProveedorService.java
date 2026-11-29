@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 package com.betancourt.backend.service;
 
 import java.util.List;
@@ -73,3 +74,5 @@ public class ProveedorService {
         );
     }
 }
+=======
+>>>>>>> parent of a06dc91 (Merge branch 'Mabel_Chaparro/ModuloProveedores' into Develop)

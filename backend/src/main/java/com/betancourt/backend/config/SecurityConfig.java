@@ -1,5 +1,6 @@
 package com.betancourt.backend.config;
 
+<<<<<<< HEAD
 import com.betancourt.backend.security.JwtAuthenticationFilter;
 import java.util.List;
 import com.betancourt.backend.security.JwtAuthenticationFilter; // <-- Asegúrate de que este sea el nombre de tu filtro
@@ -63,3 +64,8 @@ public class SecurityConfig {
         return source;
     }
 }
+=======
+public class SecurityConfig {
+    
+}
+>>>>>>> parent of a06dc91 (Merge branch 'Mabel_Chaparro/ModuloProveedores' into Develop)

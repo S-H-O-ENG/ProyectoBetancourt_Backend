@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 package com.betancourt.backend.exception;
 
 
@@ -54,3 +55,5 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(body);
     }
 }
+=======
+>>>>>>> parent of a06dc91 (Merge branch 'Mabel_Chaparro/ModuloProveedores' into Develop)
