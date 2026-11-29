@@ -1,4 +1,3 @@
-
 package com.betancourt.backend.model;
 
 import jakarta.persistence.*;
@@ -26,7 +25,7 @@ public class AsignacionServicios {
     @JoinColumn(name = "idservicio")
     private Servicio servicio;
 
-    public Asignacionservicios() {}
+    public AsignacionServicios() {}
 
     public Long getIdAsignacion() { return idAsignacion; }
     public void setIdAsignacion(Long idAsignacion) { this.idAsignacion = idAsignacion; }

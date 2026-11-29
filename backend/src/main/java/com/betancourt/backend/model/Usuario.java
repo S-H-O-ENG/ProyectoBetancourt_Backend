@@ -2,7 +2,6 @@ package com.betancourt.backend.model;
 
 import com.betancourt.backend.domain.enums.UserRole;
 import jakarta.persistence.*;
-import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
@@ -10,9 +9,6 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "usuarios")
-@Getter @Setter
-@NoArgsConstructor @AllArgsConstructor
-@Builder
 public class Usuario {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -35,11 +31,9 @@ public class Usuario {
 
     @Enumerated(EnumType.STRING)
     @Column(name = "rol", nullable = false, length = 40)
-    @Builder.Default
     private UserRole role = UserRole.CLIENTE;
 
     @Column(name = "estado", nullable = false)
-    @Builder.Default
     private Boolean isActive = true;
 
     @CreationTimestamp
@@ -50,7 +44,39 @@ public class Usuario {
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 
-    // Compatibilidad con el módulo de autenticación y recuperación existente.
+    public Usuario() {}
+
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+
+    public String getFirstName() { return firstName; }
+    public void setFirstName(String firstName) { this.firstName = firstName; }
+
+    public String getLastName() { return lastName; }
+    public void setLastName(String lastName) { this.lastName = lastName; }
+
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+
+    public String getPhone() { return phone; }
+    public void setPhone(String phone) { this.phone = phone; }
+
+    public String getPasswordHash() { return passwordHash; }
+    public void setPasswordHash(String passwordHash) { this.passwordHash = passwordHash; }
+
+    public UserRole getRole() { return role; }
+    public void setRole(UserRole role) { this.role = role; }
+
+    public Boolean getIsActive() { return isActive; }
+    public void setIsActive(Boolean isActive) { this.isActive = isActive; }
+
+    public LocalDateTime getCreatedAt() { return createdAt; }
+    public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
+
+    public LocalDateTime getUpdatedAt() { return updatedAt; }
+    public void setUpdatedAt(LocalDateTime updatedAt) { this.updatedAt = updatedAt; }
+
+    // Compatibilidad con el módulo de autenticación existente
     public Integer getIdusuario() { return id == null ? null : id.intValue(); }
     public void setIdusuario(Integer idusuario) { this.id = idusuario == null ? null : idusuario.longValue(); }
     public String getNombre() { return firstName; }
@@ -67,4 +93,19 @@ public class Usuario {
     public void setEstado(Boolean estado) { this.isActive = estado; }
     public String getRol() { return role == null ? null : role.name(); }
     public void setRol(String rol) { this.role = UserRole.valueOf(rol); }
+
+    public static UsuarioBuilder builder() { return new UsuarioBuilder(); }
+
+    public static class UsuarioBuilder {
+        private final Usuario u = new Usuario();
+        public UsuarioBuilder id(Long id) { u.setId(id); return this; }
+        public UsuarioBuilder firstName(String firstName) { u.setFirstName(firstName); return this; }
+        public UsuarioBuilder lastName(String lastName) { u.setLastName(lastName); return this; }
+        public UsuarioBuilder email(String email) { u.setEmail(email); return this; }
+        public UsuarioBuilder phone(String phone) { u.setPhone(phone); return this; }
+        public UsuarioBuilder passwordHash(String passwordHash) { u.setPasswordHash(passwordHash); return this; }
+        public UsuarioBuilder role(UserRole role) { u.setRole(role); return this; }
+        public UsuarioBuilder isActive(Boolean isActive) { u.setIsActive(isActive); return this; }
+        public Usuario build() { return u; }
+    }
 }
