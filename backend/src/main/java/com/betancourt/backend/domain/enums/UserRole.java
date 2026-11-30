@@ -4,5 +4,6 @@ public enum UserRole {
     SUPER_ADMIN,
     MECANICO,
     ADMINISTRATIVO,
-    AUXILIAR
+    AUXILIAR,
+    TRABAJADOR
 }

@@ -57,11 +57,21 @@ public class ProductoService {
     }
 
     private void aplicarDatos(Productos producto, ProductosRequestDTO dto) {
-        // Completa aquí con los campos reales de Productos y ProductosRequestDTO
+        producto.setNombre(dto.getNombre());
+        producto.setCantidad(dto.getCantidad());
+        producto.setPrecio(dto.getPrecio());
+        producto.setEstado(dto.getEstado());
     }
 
     private ProductosResponseDTO toResponse(Productos producto) {
-        // Completa aquí con los campos reales de ProductosResponseDTO y Productos
-        return new ProductosResponseDTO();
+        ProductosResponseDTO res = new ProductosResponseDTO();
+        res.setId(producto.getId_Producto());
+        res.setNombre(producto.getNombre());
+        res.setCantidad(producto.getCantidad());
+        res.setPrecio(producto.getPrecio());
+        res.setEstado(producto.getEstado());
+        res.setStockMinimo(10);
+        res.setTipoVehiculo("Moto, Carro");
+        return res;
     }
 }

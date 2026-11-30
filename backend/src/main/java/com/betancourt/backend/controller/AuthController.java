@@ -61,7 +61,7 @@ public class AuthController {
             // guardado en la BD usando BCrypt.
             // b) Verificamos que el estado del usuario sea true (activo, asegurando que un
             // usuario inhabilitado no pueda entrar).
-            boolean passwordCorrecta = passwordEncoder.matches(loginRequest.getpassword(), usuario.getPassword());
+            boolean passwordCorrecta = passwordEncoder.matches(loginRequest.getPassword(), usuario.getPassword());
 
             if (passwordCorrecta && Boolean.TRUE.equals(usuario.getActivo())) {
 
@@ -72,10 +72,10 @@ public class AuthController {
                 // 5. Creamos un mapa (diccionario) para empaquetar los datos de éxito que
                 // mandaremos de regreso a React en formato JSON
                 Map<String, Object> response = new HashMap<>();
-                response.put("token", token); // El token JWT generado
-                response.put("mensaje", usuario.getNombre()); // Un mensaje amigable de bienvenida
-                response.put("nombre", usuario.getNombre()); // El nombre del usuario obtenido de la BD
-                response.put("correo", usuario.getCorreo()); // El correo del usuario
+                response.put("token", token); 
+                response.put("mensaje", usuario.getNombre()); 
+                response.put("nombre", usuario.getNombre()); 
+                response.put("correo", usuario.getCorreo());
                 response.put("role", usuario.getRol());
 
                 // 6. Retornamos un código HTTP 200 (OK) junto con el mapa convertido

@@ -1,6 +1,5 @@
 package com.betancourt.backend.repository;
 
-import com.betancourt.backend.*;
 import com.betancourt.backend.model.Productos;
 
 import org.springframework.data.jpa.repository.JpaRepository;

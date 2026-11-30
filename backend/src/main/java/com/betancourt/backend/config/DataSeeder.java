@@ -1,6 +1,4 @@
 
-
-
 //la carpeta confg se crea al mismo nivel de model para que asi sea una estructura limpia de java
 //la carpeta se llama config pq regñlas de java y springboot porque agrupa el comportamiento global de la aplicacion, ocmo la seguridad cnecines o inyeccion de datos etc
 
@@ -18,45 +16,57 @@ import com.betancourt.backend.security.JwtService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder; //pa encriptar
 
 //declaramos @confi.. para que srpingboot se entere de que esta clase tiene archivos de configuraicon
-@Configuration 
-
+@Configuration
 
 public class DataSeeder {
-    @Bean 
-    public BCryptPasswordEncoder passwordEncoder(){
-        return new  BCryptPasswordEncoder();
+    @Bean
+    public BCryptPasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
     }
 
-    // bean es un comando que sirve para que apenas se inicie la app ejecute el metodo
+    // bean es un comando que sirve para que apenas se inicie la app ejecute el
+    // metodo
     @Bean
-CommandLineRunner initDatabase(UsuarioRepository usuarioRepository, JwtService jwtService) {
-    return args -> {
-        BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
+    CommandLineRunner initDatabase(UsuarioRepository usuarioRepository, JwtService jwtService) {
+        return args -> {
+            BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
 
-        if (usuarioRepository.count() == 0) {
-            Usuario superAdmin = new Usuario();
-            superAdmin.setNombre("Super");
-            superAdmin.setApellido("Admin");
-            superAdmin.setCorreo("Admin@betancourt.com");
-            superAdmin.setRol(UserRole.SUPER_ADMIN);
-            superAdmin.setActivo(true);
+            if (usuarioRepository.count() == 3) {
+                Usuario trabajador = new Usuario();
+                trabajador.setNombre("trabajador");
+                trabajador.setApellido("");
+                trabajador.setCorreo("trabajador@betancourt.com");
+                trabajador.setRol(UserRole.TRABAJADOR);
+                trabajador.setActivo(true);
 
-            String passwordEncript = encoder.encode("admin12345");
-            superAdmin.setPassword(passwordEncript);
+                String passwordEncript = encoder.encode("taller12345");
+                trabajador.setPassword(passwordEncript);
 
-            usuarioRepository.save(superAdmin);
-            System.out.println("Super Admin creado");  
+                usuarioRepository.save(trabajador);
+                System.out.println("Super Admin creado");
 
-        } else {
-            System.out.println("la bd ya tiene registros");
-        }
+                Usuario mecanico = new Usuario();
+                mecanico.setNombre("mecanico");
+                mecanico.setApellido("");
+                mecanico.setCorreo("mecanico@betancourt.com");
+                mecanico.setRol(UserRole.MECANICO);
+                mecanico.setActivo(true);
 
-        // --- PRUEBA DE JWT AL ARRANCAR ---
-        String tokenPrueba = jwtService.generateToken("Admin@betancourt.com");
-        System.out.println("========================================");
-        System.out.println("TOKEN JWT GENERADO: " + tokenPrueba);
-        System.out.println("¿El token es válido para Admin@betancourt.com?: " + jwtService.isTokenValid(tokenPrueba, "Admin@betancourt.com"));
-        System.out.println("========================================");
-    };
-}
+                mecanico.setPassword(passwordEncript);
+
+                usuarioRepository.save(mecanico);
+                System.out.println("Super Admin creado");
+            } else {
+                System.out.println("la bd ya tiene registros");
+            }
+
+            // --- PRUEBA DE JWT AL ARRANCAR ---
+            String tokenPrueba = jwtService.generateToken("Admin@betancourt.com");
+            System.out.println("========================================");
+            System.out.println("TOKEN JWT GENERADO: " + tokenPrueba);
+            System.out.println("¿El token es válido para Admin@betancourt.com?: "
+                    + jwtService.isTokenValid(tokenPrueba, "Admin@betancourt.com"));
+            System.out.println("========================================");
+        };
+    }
 }

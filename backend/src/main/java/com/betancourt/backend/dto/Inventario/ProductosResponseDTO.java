@@ -6,6 +6,7 @@ public class ProductosResponseDTO {
     private String nombre;
     private Integer cantidad;
     private Integer stockMinimo;
+    private Double precio;
     private String estado;
     private String tipoVehiculo;
 
@@ -17,6 +18,7 @@ public class ProductosResponseDTO {
             String nombre,
             Integer cantidad,
             Integer stockMinimo,
+            Double precio,
             String estado,
             String tipoVehiculo
     ) {
@@ -24,6 +26,7 @@ public class ProductosResponseDTO {
         this.nombre = nombre;
         this.cantidad = cantidad;
         this.stockMinimo = stockMinimo;
+        this.precio = precio;
         this.estado = estado;
         this.tipoVehiculo = tipoVehiculo;
     }
@@ -60,6 +63,14 @@ public class ProductosResponseDTO {
         this.stockMinimo = stockMinimo;
     }
 
+    public Double getPrecio() {
+        return precio;
+    }
+
+    public void setPrecio(Double precio) {
+        this.precio = precio;
+    }
+
     public String getEstado() {
         return estado;
     }
@@ -75,8 +86,4 @@ public class ProductosResponseDTO {
     public void setTipoVehiculo(String tipoVehiculo) {
         this.tipoVehiculo = tipoVehiculo;
     }
-
-
-
-    
 }
