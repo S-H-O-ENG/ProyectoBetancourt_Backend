@@ -1,8 +1,15 @@
 package com.betancourt.backend.model;
 
-import java.util.ArrayList;
-import java.util.List;
-import jakarta.persistence.*;
+import java.time.LocalDateTime;
+
+import org.hibernate.annotations.CreationTimestamp;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "Productos")
@@ -17,18 +24,20 @@ public class Productos {
     private Double precio;
     private String estado;
 
-    @OneToMany(mappedBy = "producto")
-    private List<Movimientos> movimientos_Inventario = new ArrayList<>();
+    @CreationTimestamp
+    @Column(name = "created_at", nullable = false, updatable = false)
+    private LocalDateTime fecha;
 
     public Productos() {
     }
 
-    public Productos(Integer id_Producto, String nombre, Integer cantidad, Double precio, String estado) {
+    public Productos(Integer cantidad, String estado, LocalDateTime fecha, Integer id_Producto, String nombre, Double precio) {
+        this.cantidad = cantidad;
+        this.estado = estado;
+        this.fecha = fecha;
         this.id_Producto = id_Producto;
         this.nombre = nombre;
-        this.cantidad = cantidad;
         this.precio = precio;
-        this.estado = estado;
     }
 
     public Integer getId_Producto() {
@@ -71,21 +80,12 @@ public class Productos {
         this.estado = estado;
     }
 
-    public List<Movimientos> getMovimientos_Inventario() {
-        return movimientos_Inventario;
+    public LocalDateTime getFecha() {
+        return fecha;
     }
 
-    public void setMovimientos_Inventario(List<Movimientos> movimientos_Inventario) {
-        this.movimientos_Inventario = movimientos_Inventario;
-    }
-
-    public void addMovimiento(Movimientos movimiento) {
-        movimientos_Inventario.add(movimiento);
-        movimiento.setProducto(this);
-    }
-
-    public void removeMovimiento(Movimientos movimiento) {
-        movimientos_Inventario.remove(movimiento);
-        movimiento.setProducto(null);
+    public void setFecha(LocalDateTime fecha) {
+        this.fecha = fecha;
     }
 }
+    

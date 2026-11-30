@@ -44,7 +44,7 @@ public class Pedidos {
 
     public Pedidos() {
     }
-
+    
     public Pedidos(Integer idpedido, String nombre, String apellido, String rol, String proveedor, String repuesto,
             Integer cantidad, String importancia, String metodopago, List<Productos> productos) {
         this.idpedido = idpedido;
@@ -149,7 +149,4 @@ public class Pedidos {
         this.estado = estado;
     }
 
-    
-
-   
 }

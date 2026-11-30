@@ -1,8 +1,7 @@
 package com.betancourt.backend.config;
 
-import com.betancourt.backend.security.JwtAuthenticationFilter;
 import java.util.List;
-import com.betancourt.backend.security.JwtAuthenticationFilter; 
+ 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
@@ -14,6 +13,8 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+
+import com.betancourt.backend.security.JwtAuthenticationFilter;
 
 @Configuration
 @EnableWebSecurity
@@ -35,6 +36,7 @@ public class SecurityConfig {
                 .requestMatchers(
                     "/api/auth/**",
                     "/api/v1/productos/**",
+                   
                     "/swagger-ui.html",
                     "/swagger-ui/**",
                     "/v3/api-docs/**",
