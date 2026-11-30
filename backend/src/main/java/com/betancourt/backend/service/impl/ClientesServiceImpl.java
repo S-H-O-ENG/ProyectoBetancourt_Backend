@@ -3,7 +3,7 @@ package com.betancourt.backend.service.impl;
 import com.betancourt.backend.domain.enums.EstadoCliente;
 import com.betancourt.backend.dto.Clientes.ClienteRequestDTO;
 import com.betancourt.backend.dto.Clientes.ClienteResponseDTO;
-import com.betancourt.backend.dto.Clientes.VehiculoDTO;
+import com.betancourt.backend.dto.Vehiculos.VehiculoDTO;
 import com.betancourt.backend.model.Clientes;
 import com.betancourt.backend.model.Vehiculos;
 import com.betancourt.backend.repository.ClientesRepository;
@@ -45,33 +45,22 @@ public class ClientesServiceImpl implements ClientesService {
     }
 
     @Override
-@Transactional
-public ClienteResponseDTO guardarCliente(ClienteRequestDTO dto) {
-    Clientes cliente = clientesRepository.findByCedula(dto.getCedula())
-            .orElseGet(() -> {
-                Clientes nuevo = new Clientes();
-                nuevo.setCedula(dto.getCedula());
-                nuevo.setNombre(dto.getNombre());
-                nuevo.setApellido(dto.getApellido());
-                nuevo.setTelefono(dto.getTelefono());
-                nuevo.setCorreo(dto.getCorreo());
-                nuevo.setEstado(dto.getEstado() != null ? dto.getEstado() : EstadoCliente.ACTIVO);
-                return clientesRepository.save(nuevo);
-            });
+    @Transactional
+    public ClienteResponseDTO guardarCliente(ClienteRequestDTO dto) {
+        Clientes cliente = clientesRepository.findByCedula(dto.getCedula())
+                .orElseGet(() -> {
+                    Clientes nuevo = new Clientes();
+                    nuevo.setCedula(dto.getCedula());
+                    nuevo.setNombre(dto.getNombre());
+                    nuevo.setApellido(dto.getApellido());
+                    nuevo.setTelefono(dto.getTelefono());
+                    nuevo.setCorreo(dto.getCorreo());
+                    nuevo.setEstado(dto.getEstado() != null ? dto.getEstado() : EstadoCliente.ACTIVO);
+                    return clientesRepository.save(nuevo);
+                });
 
-    if (dto.getPlaca() != null && !dto.getPlaca().isBlank()) {
-        Vehiculos vehiculo = new Vehiculos();
-        vehiculo.setTipoVehiculo(dto.getTipoVehiculo());
-        vehiculo.setPlaca(dto.getPlaca().trim().toUpperCase());
-        vehiculo.setMarca(dto.getMarca());
-        vehiculo.setModelo(dto.getModelo());
-        vehiculo.setColor(dto.getColor());
-        vehiculo.setCliente(cliente);
-        vehiculosRepository.save(vehiculo);
+        return mapearAResponseDTO(cliente);
     }
-
-    return obtenerPorId(cliente.getId());
-}
 
     @Override
     @Transactional
@@ -125,6 +114,7 @@ public ClienteResponseDTO guardarCliente(ClienteRequestDTO dto) {
             for (Vehiculos v : cliente.getVehiculos()) {
                 VehiculoDTO vDto = new VehiculoDTO();
                 vDto.setId(v.getId());
+                vDto.setClienteId(cliente.getId());
                 vDto.setTipoVehiculo(v.getTipoVehiculo());
                 vDto.setPlaca(v.getPlaca());
                 vDto.setMarca(v.getMarca());

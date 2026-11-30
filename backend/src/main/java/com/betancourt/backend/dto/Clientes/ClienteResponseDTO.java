@@ -1,6 +1,8 @@
 package com.betancourt.backend.dto.Clientes;
 
 import com.betancourt.backend.domain.enums.EstadoCliente;
+import com.betancourt.backend.dto.Vehiculos.VehiculoDTO;
+
 import java.util.List;
 
 public class ClienteResponseDTO {

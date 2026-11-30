@@ -1,5 +1,6 @@
 package com.betancourt.backend.dto.Clientes;
-import com.betancourt.backend.domain.enums.EstadoCliente;;
+
+import com.betancourt.backend.domain.enums.EstadoCliente;
 
 public class ClienteRequestDTO {
 
@@ -10,13 +11,6 @@ public class ClienteRequestDTO {
     private String telefono;
     private String correo;
     private EstadoCliente estado;
-
-    // Datos del vehículo que vienen en el mismo formulario de GestionClientes.jsx
-    private String tipoVehiculo;
-    private String placa;
-    private String marca;
-    private String modelo;
-    private String color;
 
     public ClienteRequestDTO() {}
 
@@ -40,19 +34,4 @@ public class ClienteRequestDTO {
 
     public EstadoCliente getEstado() { return estado; }
     public void setEstado(EstadoCliente estado) { this.estado = estado; }
-
-    public String getTipoVehiculo() { return tipoVehiculo; }
-    public void setTipoVehiculo(String tipoVehiculo) { this.tipoVehiculo = tipoVehiculo; }
-
-    public String getPlaca() { return placa; }
-    public void setPlaca(String placa) { this.placa = placa; }
-
-    public String getMarca() { return marca; }
-    public void setMarca(String marca) { this.marca = marca; }
-
-    public String getModelo() { return modelo; }
-    public void setModelo(String modelo) { this.modelo = modelo; }
-
-    public String getColor() { return color; }
-    public void setColor(String color) { this.color = color; }
 }

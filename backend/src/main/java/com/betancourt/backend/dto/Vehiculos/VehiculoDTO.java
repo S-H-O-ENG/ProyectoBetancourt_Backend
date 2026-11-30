@@ -1,8 +1,9 @@
-package com.betancourt.backend.dto.Clientes;
+package com.betancourt.backend.dto.Vehiculos;
 
 public class VehiculoDTO {
 
     private Long id;
+    private Long clienteId;
     private String tipoVehiculo;
     private String placa;
     private String marca;
@@ -13,6 +14,9 @@ public class VehiculoDTO {
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
+
+    public Long getClienteId() { return clienteId; }
+    public void setClienteId(Long clienteId) { this.clienteId = clienteId; }
 
     public String getTipoVehiculo() { return tipoVehiculo; }
     public void setTipoVehiculo(String tipoVehiculo) { this.tipoVehiculo = tipoVehiculo; }
