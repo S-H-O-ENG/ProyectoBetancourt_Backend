@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/v1/productos")
+@RequestMapping("/api/v1/productos") //creamos la Primera Version de la api le ponemos v1 para mantener un registro y trzabilidad 
 public class ProductosController {
 
     private final ProductoService productoService;

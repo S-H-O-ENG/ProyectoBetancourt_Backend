@@ -4,57 +4,63 @@ import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "Movimientos_Inventario")
+@Table(name = "Movimientos")
 public class Movimientos {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id_movimiento;
-
-    private LocalDateTime fechahora = LocalDateTime.now();
-    private Integer cantidad;
-    private String observacion;
-
-    // Relación ManyToOne: Muchos movimientos pertenecen a un producto
-
-    // name = "producto_idproducto" coincide con la llave foránea de tu base de datos (según el diagrama)
-
-    // name = "producto_idproducto" coincide con la llave foránea de tu base de
-    // datos (según el diagrama)
+    private Integer id_Movimiento;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "producto_idproducto", nullable = false)
+    @JoinColumn(name = "id_producto")
     private Productos producto;
 
-
-
+    private String nombreProducto;
+    private String tipo; // CREACION de producto, ACTUALIZACION, ELIMINACION, ENTRADA o SALIDA
+    private Integer cantidad;
+    private String detalle;
+    private LocalDateTime fecha;
 
     public Movimientos() {
     }
 
-    public Movimientos(Integer id_movimiento, LocalDateTime fechahora, Integer cantidad, String observacion, Productos producto) {
-        this.id_movimiento = id_movimiento;
-        this.fechahora = fechahora;
-        this.cantidad = cantidad;
-        this.observacion = observacion;
+    @PrePersist
+    protected void onCreate() {
+        if (this.fecha == null) {
+            this.fecha = LocalDateTime.now();
+        }
+    }
+
+    public Integer getId_Movimiento() {
+        return id_Movimiento;
+    }
+
+    public void setId_Movimiento(Integer id_Movimiento) {
+        this.id_Movimiento = id_Movimiento;
+    }
+
+    public Productos getProducto() {
+        return producto;
+    }
+
+    public void setProducto(Productos producto) {
         this.producto = producto;
-}
-    // Getters y Setters
-
-    public Integer getId_movimiento() {
-        return id_movimiento;
     }
 
-    public void setId_movimiento(Integer id_movimiento) {
-        this.id_movimiento = id_movimiento;
+    public String getNombreProducto() {
+        return nombreProducto;
     }
 
-    public LocalDateTime getFechahora() {
-        return fechahora;
+    public void setNombreProducto(String nombreProducto) {
+        this.nombreProducto = nombreProducto;
     }
 
-    public void setFechahora(LocalDateTime fechahora) {
-        this.fechahora = fechahora;
+    public String getTipo() {
+        return tipo;
+    }
+
+    public void setTipo(String tipo) {
+        this.tipo = tipo;
     }
 
     public Integer getCantidad() {
@@ -65,19 +71,19 @@ public class Movimientos {
         this.cantidad = cantidad;
     }
 
-    public String getObservacion() {
-        return observacion;
+    public String getDetalle() {
+        return detalle;
     }
 
-    public void setObservacion(String observacion) {
-        this.observacion = observacion;
+    public void setDetalle(String detalle) {
+        this.detalle = detalle;
     }
 
-    public Productos getProducto() {
-        return producto;
+    public LocalDateTime getFecha() {
+        return fecha;
     }
 
-    public void setProducto(Productos producto) {
-        this.producto = producto;
+    public void setFecha(LocalDateTime fecha) {
+        this.fecha = fecha;
     }
 }
